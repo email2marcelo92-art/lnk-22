@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lnk - Painel Soft UI com Lilás</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. CONFIGURAÇÃO GERAL E NOVAS CORES (SOFT UI) */
+:root {
+    --color-bg-light: #F7F8FC; /* Fundo principal muito claro (quase branco) */
+    --color-card-bg: #FFFFFF; /* Fundo dos cards e slides (branco puro) */
+    --color-primary-start: #7B68EE; /* Roxo principal (Medium Slate Blue) */
+    --color-primary-end: #C850C0; /* Magenta/Rosa para o gradiente */
+    --color-text-dark: #333333; /* Texto principal escuro */
+    --color-text-secondary: #707070; /* Texto secundário */
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+    touch-action: manipulation;
+    letter-spacing: 0.01em; 
+}
+
+body {
+    background-color: var(--color-bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    /* Ajuste para melhor visualização em altura de tela */
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* Viewport (Simulação Mobile) - Bordas do celular */
+#slideshow-viewport {
+    width: 100%; 
+    height: 100vh; 
+    max-width: 450px; 
+    /* Garantindo que o conteúdo se ajuste bem verticalmente */
+    max-height: 100vh; 
+    overflow: hidden;
+    position: relative;
+    background-color: var(--color-bg-light);
+    border-radius: 25px; /* Bordas grandes no viewport */
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.15); 
+}
+
+/* Slide Container: Design de "Card" Suave */
+.slide-container {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-card-bg); /* Branco puro */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
+    /* ALTERAÇÃO CRÍTICA: Aumentando o padding-bottom de 50px para 80px */
+    padding: 50px 30px 80px 30px; 
+    
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+
+    opacity: 0; 
+    transform: translateX(100%); 
+    transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    pointer-events: none;
+    cursor: pointer;
+}
+
+/* Slide Ativo (visível e interativo) */
+.slide-container.active {
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 10;
+    pointer-events: auto;
+}
+
+/* 2. TIPOGRAFIA E ESTILO DO CONTEÚDO */
+h2, h3 {
+    color: var(--color-text-dark);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Gradiente roxo/rosa para textos de destaque */
+.gradient-text {
+    background: linear-gradient(45deg, var(--color-primary-start), var(--color-primary-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}
+
+/* Títulos principais */
+.slide-title {
+    font-size: clamp(32px, 7vw, 42px);
+    margin-bottom: 5px; 
+    text-align: center;
+    font-weight: 800;
+}
+
+.slide-title .highlight {
+    color: var(--color-text-dark);
+    font-weight: 700;
+    -webkit-text-fill-color: var(--color-text-dark); 
+}
+
+/* Subtítulos */
+.subtitle {
+    font-size: clamp(17px, 4vw, 19px);
+    font-weight: 500;
+    margin-bottom: 40px; 
+    text-align: center;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+/* Textos e listas */
+p, li {
+    color: var(--color-text-secondary);
+    font-size: clamp(15px, 3.5vw, 17px);
+    line-height: 1.8;
+    margin-bottom: 12px;
+    font-weight: 400;
+    position: relative;
+}
+
+.slide-content-area {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    /* Centraliza o conteúdo (listas) para ocupar o espaço do ícone removido */
+    justify-content: center; 
+    padding-top: 15px; 
+    padding-bottom: 20px; 
+}
+
+/* Ícones das Listas */
+.bullet-list ul {
+    list-style: none;
+    padding: 0 15px;
+    margin: 0;
+}
+
+.bullet-list li {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.bullet-list i {
+    font-size: clamp(16px, 3.5vw, 18px);
+    margin-right: 15px;
+    color: var(--color-primary-start); /* Cor de destaque */
+}
+
+
+/* 4. BOTÃO CTA INTEGRADO (FLUXO DO DOCUMENTO) */
+.cta-button {
+    width: 100%;
+    max-width: 380px;
+    height: 58px;
+    /* Mantendo o margin-top de 30px, mas agora com um padding inferior maior */
+    margin-top: 30px; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    font-size: 17px;
+    
+    /* Gradiente Roxo/Magenta */
+    background: linear-gradient(90deg, var(--color-primary-start) 0%, var(--color-primary-end) 100%); 
+    color: var(--color-card-bg); /* Texto Branco */
+    border-radius: 15px; 
+    border: none; 
+    /* Sombra discreta */
+    box-shadow: 0 3px 6px rgba(123, 104, 238, 0.08); 
+    
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    z-index: 10;
+}
+
+.cta-button:hover, .cta-button:active {
+    opacity: 0.95; 
+    box-shadow: 0 2px 5px rgba(123, 104, 238, 0.12);
+    transform: translateY(0); 
+}
+
+.cta-button i {
+    margin-left: 10px;
+    font-size: 18px;
+    color: var(--color-card-bg);
+}
+
+/* Estilo para o último slide (Conclusão) */
+.slide-container:last-child .cta-button {
+    background: linear-gradient(90deg, #10C35B 0%, #009688 100%); /* Gradiente Verde/Teal */
+    box-shadow: 0 3px 6px rgba(16, 195, 91, 0.08);
+}
+    </style>
+</head>
+<body>
+
+<div id="slideshow-viewport">
+    
+    <!-- SLIDE 0: INTRODUÇÃO -->
+    <div class="slide-container" id="slide-0">
+        <div style="text-align: center;">
+            <h2 class="slide-title gradient-text">Lnk: A Plataforma <span class="highlight">Completa</span></h2>
+            <p class="subtitle">A primeira plataforma feita especialmente para restaurantes e sushis, que une gestão, operação e conexão em um único lugar.</p>
+        </div>
+        
+        <div class="slide-content-area" style="justify-content: center; align-items: center; text-align: center;">
+            <p style="font-weight: 500; margin-top: 20px; line-height: 1.5; color: var(--color-text-dark); padding: 0;">Focamos no restaurante inteiro — do pedido ao pagamento, do motoboy ao fornecedor.</p>
+        </div>
+        
+        <button class="cta-button">Começar a Jornada <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- SLIDE 1: PROPÓSITO -->
+    <div class="slide-container" id="slide-1">
+        <div style="text-align: center;">
+            <h2 class="slide-title gradient-text">O Propósito: <span class="highlight">Fim à Desorganização</span></h2>
+            <p class="subtitle">A Lnk nasceu da dor real dos donos de restaurante, simplificando problemas diários:</p>
+        </div>
+        
+        <div class="slide-content-area">
+            <div class="bullet-list">
+                <ul>
+                    <li><i class="fa-solid fa-star"></i> Falta de insumos e desperdícios.</li>
+                    <li><i class="fa-solid fa-star"></i> Falta de controle de boletos e vencimentos.</li>
+                    <li><i class="fa-solid fa-star"></i> Comunicação confusa com equipe e fornecedores.</li>
+                    <li><i class="fa-solid fa-star"></i> Falta de visibilidade geral sobre o negócio.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <button class="cta-button">Ver Solução: Painel <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- SLIDE 2: PAINEL PRINCIPAL -->
+    <div class="slide-container" id="slide-2">
+        <div style="text-align: center;">
+            <h2 class="slide-title gradient-text">Painel Principal: <span class="highlight">Seu Gerente Digital</span></h2>
+            
+            <p class="subtitle">O coração da Lnk. Tudo o que o dono precisa ver, está aqui:</p>
+        </div>
+        
+        <div class="slide-content-area">
+            <div class="bullet-list">
+                <ul>
+                    <li><i class="fa-solid fa-square-poll-vertical"></i> Alertas automáticos de compras, boletos e entregas.</li>
+                    <li><i class="fa-solid fa-square-poll-vertical"></i> Resumo financeiro e operacional do dia.</li>
+                    <li><i class="fa-solid fa-square-poll-vertical"></i> Sugestões inteligentes de prioridade.</li>
+                </ul>
+            </div>
+            
+            <p style="font-weight: 500; text-align: center; padding: 0; margin-top: 40px;">É como ter um gerente digital que lembra de tudo por você.</p>
+        </div>
+        
+        <button class="cta-button">Detalhes: Insumos <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- SLIDE 3: ESTOQUE/COMPRAS -->
+    <div class="slide-container" id="slide-3">
+        <div style="text-align: center;">
+            <h2 class="slide-title gradient-text">Gestão de Insumos <span class="highlight">e Compras</span></h2>
+            <p class="subtitle">Controle completo e sem dor de cabeça. Nada de planilhas — tudo automatizado:</p>
+        </div>
+        
+        <div class="slide-content-area">
+            <div class="bullet-list">
+                <ul>
+                    <li><i class="fa-solid fa-receipt"></i> Controle de estoque em tempo real.</li>
+                    <li><i class="fa-solid fa-receipt"></i> Alertas de reposição e lista inteligente de compras.</li>
+                    <li><i class="fa-solid fa-receipt"></i> Registro de insumos com foto, validade e custo.</li>
+                    <li><i class="fa-solid fa-receipt"></i> Histórico de fornecedores e comparativo de preços.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <button class="cta-button">Detalhes: Financeiro <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- SLIDE 4: FINANCEIRO -->
+    <div class="slide-container" id="slide-4">
+        <div style="text-align: center;">
+            <h2 class="slide-title gradient-text">Área Financeira <span class="highlight">e Boletos</span></h2>
+            <p class="subtitle">Organize o que entra e o que sai com segurança e visibilidade total:</p>
+        </div>
+        
+        <div class="slide-content-area">
+            <div class="bullet-list">
+                <ul>
+                    <li><i class="fa-solid fa-sack-dollar"></i> Boletos e pagamentos com lembretes automáticos.</li>
+                    <li><i class="fa-solid fa-sack-dollar"></i> Controle de entradas (iFood, loja, delivery).</li>
+                    <li><i class="fa-solid fa-sack-dollar"></i> Relatórios visuais de fluxo de caixa.</li>
+                </ul>
+            </div>
+            
+            <p style="font-weight: 500; margin-top: 40px; text-align: center; padding: 0;">A Lnk substitui o caderno e os apps de finanças em uma tela só.</p>
+        </div>
+        
+        <button class="cta-button">Detalhes: Entregas <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- SLIDE 5: ENTREGAS -->
+    <div class="slide-container" id="slide-5">
+        <div style="text-align: center;">
+            <h2 class="slide-title gradient-text">Entregas <span class="highlight">e Motoboys</span></h2>
+            <p class="subtitle">Gestão de entregas prática e segura, com visibilidade completa sobre o que acontece na rua:</p>
+        </div>
+        
+        <div class="slide-content-area">
+            <div class="bullet-list">
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> Cadastro de motoboys com dados e histórico.</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Status de cada entrega em tempo real.</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Controle de taxas, pagamentos e sistema de créditos.</li>
+                </ul>
+            </div>
+            
+            <p style="font-weight: 500; margin-top: 40px; text-align: center; padding: 0;">O dono sabe quem está na rua, quem entregou e quem precisa receber.</p>
+        </div>
+        
+        <button class="cta-button">Detalhes: Conexão <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- SLIDE 6: CONEXÃO -->
+    <div class="slide-container" id="slide-6">
+        <div style="text-align: center;">
+            <h2 class="slide-title gradient-text">Conexão <span class="highlight">entre Parceiros</span></h2>
+            <p class="subtitle">Um recurso único que transforma concorrentes em uma rede colaborativa:</p>
+        </div>
+        
+        <div class="slide-content-area">
+            <div class="bullet-list">
+                <ul>
+                    <li><i class="fa-solid fa-circle-nodes"></i> Restaurantes podem emprestar, vender ou trocar insumos.</li>
+                    <li><i class="fa-solid fa-circle-nodes"></i> Histórico transparente das transações e sistema de créditos.</li>
+                    <li><i class="fa-solid fa-circle-nodes"></i> Comunicação direta com fornecedores e outros donos.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <button class="cta-button">Próximo: O Futuro <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- SLIDE 7: FUTURO (FINAL) -->
+    <div class="slide-container" id="slide-7">
+        <div style="text-align: center;">
+            <h2 class="slide-title gradient-text">O Futuro <span class="highlight">da Lnk</span></h2>
+            <p class="subtitle">A Lnk cresce junto com quem usa. Em breve, teremos:</p>
+        </div>
+        
+        <div class="slide-content-area">
+            <div class="bullet-list">
+                <ul>
+                    <li><i class="fa-solid fa-gears"></i> Inteligência Artificial para prever compras.</li>
+                    <li><i class="fa-solid fa-gears"></i> Integração nativa com iFood e marketplaces.</li>
+                    <li><i class="fa-solid fa-gears"></i> Aplicativo para equipe e entregadores.</li>
+                </ul>
+            </div>
+            
+            <p style="margin-top: 40px; font-size: clamp(18px, 4.5vw, 22px); font-weight: 700; text-align: center; color: var(--color-text-dark); padding: 0;">Lnk — a nova forma de gerir seu restaurante.</p>
+        </div>
+        
+        <!-- Botão de conclusão do último slide (diferente) -->
+        <button class="cta-button">Começar a Usar Agora! <i class="fa-solid fa-check-circle"></i></button>
+    </div>
+
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide-container');
+    const ctaButtons = document.querySelectorAll('.cta-button');
+    let currentSlideIndex = 0;
+    const totalSlides = slides.length;
+
+    function updateSlideDisplay() {
+        slides.forEach((slide, index) => {
+            const isActive = index === currentSlideIndex;
+            
+            if (isActive) {
+                slide.classList.add('active');
+            } else {
+                slide.classList.remove('active');
+            }
+        });
+        // Scroll para o topo ao mudar de slide para garantir a visibilidade do topo
+        const viewport = document.getElementById('slideshow-viewport');
+        if (viewport) viewport.scrollTop = 0;
+    }
+
+    function nextSlide() {
+        if (currentSlideIndex < totalSlides - 1) {
+            currentSlideIndex++;
+        } else {
+            currentSlideIndex = 0; // Reinicia após o último slide
+        }
+        updateSlideDisplay();
+    }
+
+    // Inicializa a apresentação
+    updateSlideDisplay();
+
+    // Adiciona o listener de clique para avançar o slide em qualquer lugar do viewport
+    const viewport = document.getElementById('slideshow-viewport');
+    
+    viewport.addEventListener('click', (e) => {
+        // Verifica se o clique NÃO foi no botão CTA
+        if (!e.target.closest('.cta-button')) {
+            nextSlide();
+        }
+    });
+
+    // Adiciona listeners para os botões CTA (que fazem a mesma função de avançar)
+    ctaButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.stopPropagation(); // Impede que o clique avance duas vezes
+            nextSlide();
+        });
+    });
+
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
